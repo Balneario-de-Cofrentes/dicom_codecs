@@ -47,8 +47,9 @@ jobs:
         shell: bash
         run: test "${TAG}" = "v${PROJECT_VERSION}"
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (2026-12-10)
         with:
+          toolchain: stable
           targets: ${{ matrix.job.target }}
 
       # Same steps and file names as philss/rustler-precompiled-action, whose
@@ -78,7 +79,7 @@ jobs:
           name: ${{ steps.package.outputs.file }}
           path: ${{ steps.package.outputs.file }}
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ env.TAG }}
           files: |
